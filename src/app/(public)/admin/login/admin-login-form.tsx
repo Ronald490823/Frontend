@@ -86,6 +86,11 @@ export function AdminLoginForm() {
           error={errors.password?.message}
           {...form.register("password")}
         />
+        <div className="-mt-2 text-right text-sm">
+          <Link href="/forgot-password" className="font-medium text-brand hover:underline">
+            Forgot password?
+          </Link>
+        </div>
         <Button type="submit" size="lg" className="w-full" loading={busy} loadingLabel="Signing in…">
           {busy ? "Signing in…" : "Sign in as admin"}
         </Button>

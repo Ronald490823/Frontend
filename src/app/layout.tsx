@@ -24,7 +24,8 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={poppins.variable}>
-      <body className="min-h-dvh">
+      {/* GSAP ScrollTrigger leaves an empty style="" on <body> when it registers (before hydration). */}
+      <body className="min-h-dvh" suppressHydrationWarning>
         <Providers>{children}</Providers>
       </body>
     </html>

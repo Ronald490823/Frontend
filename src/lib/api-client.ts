@@ -21,7 +21,7 @@ type RetryableConfig = InternalAxiosRequestConfig & {
 };
 
 const UNSAFE = new Set(["post", "put", "patch", "delete"]);
-const NO_REFRESH_PATHS = ["/auth/login", "/auth/register", "/auth/refresh", "/auth/logout", "/auth/csrf"];
+const NO_REFRESH_PATHS = ["/auth/login", "/auth/register", "/auth/refresh", "/auth/logout", "/auth/csrf", "/auth/password-reset"];
 
 let csrfToken: string | null = null;
 let csrfInFlight: Promise<string> | null = null;

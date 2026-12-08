@@ -79,6 +79,11 @@ export function LoginForm() {
           error={errors.password?.message}
           {...form.register("password")}
         />
+        <div className="-mt-2 text-right text-sm">
+          <Link href="/forgot-password" className="font-medium text-brand hover:underline">
+            Forgot password?
+          </Link>
+        </div>
         <Button type="submit" size="lg" className="w-full" loading={login.isPending} loadingLabel="Signing in…">
           {login.isPending ? "Signing in…" : "Continue"}
         </Button>
@@ -88,11 +93,6 @@ export function LoginForm() {
         New corps member?{" "}
         <Link href="/register" className="font-medium text-brand hover:underline">
           Create an account
-        </Link>
-      </p>
-      <p className="mt-3 text-center text-sm text-muted">
-        <Link href="/admin/login" className="hover:text-ink hover:underline">
-          Super admin sign in
         </Link>
       </p>
     </div>

@@ -2,7 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, resetClientSecurityState } from "@/lib/api-client";
-import type { LoginValues, ProfileValues, RegisterValues } from "@/lib/validators";
+import type { ForgotPasswordValues, LoginValues, ProfileValues, RegisterValues } from "@/lib/validators";
 import type { Me, PublicGroup } from "@/types/api";
 
 export const ME_KEY = ["me"] as const;
@@ -22,6 +22,28 @@ export function useLogin() {
     mutationFn: async (values: LoginValues) => (await api.post<Me>("/auth/login", values)).data,
     onSuccess: (me) => qc.setQueryData(ME_KEY, me),
     // The form shows credential errors inline.
+    meta: { silentError: true },
+  });
+}
+
+export function useRequestPasswordReset() {
+  return useMutation({
+    mutationFn: async (values: ForgotPasswordValues) =>
+      (await api.post<{ message: string }>("/auth/password-reset/request", { email: values.email })).data,
+    meta: { silentError: true },
+  });
+}
+
+export function useConfirmPasswordReset() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (values: { token: string; password: string }) =>
+      (await api.post<{ message: string }>("/auth/password-reset/confirm", values)).data,
+    // The reset revokes every existing login, so drop any cached session state.
+    onSuccess: () => {
+      resetClientSecurityState();
+      qc.clear();
+    },
     meta: { silentError: true },
   });
 }
